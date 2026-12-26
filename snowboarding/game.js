@@ -152,7 +152,7 @@ async function load() {
   }
   function draw(now) {
     requestAnimationFrame(draw); const gap = now - prev, dt = Math.min(gap / 1000, .05); if (dt <= 0) return; prev = now; if (root.className === 'paused') return;
-    if (gap < 200) { beat = Math.min(beat, Math.max(gap, 6)); slow += gap; if (++frames === 40) { if (slow / 40 > Math.max(beat * 1.35, 9.5) && detail > .5 && playing) { detail *= .85; size(); } slow = frames = 0; beat += .15; } }      // can't keep up with this screen: fewer pixels
+    if (gap < 200) { beat = Math.min(beat, Math.max(gap, 6)); slow += gap; if (++frames === 40) { if (slow / 40 > Math.max(beat * 1.35, 9.5) && detail > .5 && playing) { detail = Math.max(.45, detail * clamp(Math.sqrt(Math.max(beat * 1.1, 8) / (slow / 40)), .6, .9)); size(); } slow = frames = 0; beat += .15; } }      // can't keep up with this screen: fewer pixels
     if (nextSlab < slabs.length) build(nextSlab++); clock += dt; if (playing) tick(dt); else if (over) see(V, r, r, 1, dt); const cam = look(dt), s = -V.p[2], es = -cam.eye[2];
     let live = false; for (let i = 0; i < SP * 4; i += 4) { const k = Math.floor(dust[i + 3] / 2) * 2; if (dust[i + 3] - k <= 0) continue; live = true; dust[i + 3] = Math.max(k, dust[i + 3] - dt * vel[i + 3]); if (dust[i + 3] <= k) { dust[i + 3] = 0; continue; } vel[i + 1] -= 6.5 * dt; const f = Math.exp(-dt * 1.4); for (let j = 0; j < 3; j++) { vel[i + j] *= f; dust[i + j] += vel[i + j] * dt; } }
 
