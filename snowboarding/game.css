@@ -1,0 +1,24 @@
+@font-face{font-family:SG;src:url(../sg.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:linear-gradient(#050a18,#0b1f3d 50%,#375273);color:#eef7fb;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0;opacity:0;transition:opacity .5s}[class] #gl{opacity:1}
+h1,#score,#trick b{font-family:SG,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.04;margin:0}
+:focus-visible{outline:3px solid #5ff0d0;outline-offset:3px;border-radius:6px}
+.back{position:fixed;z-index:3;left:max(16px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));color:#eef7fb;padding:10px 0;text-underline-offset:.2em;text-shadow:0 1px 8px #050a18}
+#menu{position:fixed;z-index:2;left:clamp(20px,6vw,96px);top:50%;transform:translateY(-50%);width:min(430px,calc(100vw - 40px));display:grid;gap:16px;justify-items:start;text-shadow:0 1px 14px #050a18}
+#menu::before{content:"";position:fixed;z-index:-1;inset:-100vh -30vw -100vh -20vw;background:linear-gradient(90deg,#050a18d9 25%,#050a1800);pointer-events:none}
+#menu h1{font-size:clamp(40px,6vw,76px)}#menu p{margin:0;color:#dcebf2;font-size:18px}#state:empty{display:none}
+#play{font:650 19px/1 system-ui,sans-serif;background:#7fcbe4;color:#04121a;border:0;border-radius:10px;padding:17px 28px;cursor:pointer;touch-action:manipulation}#play:hover{background:#a5e0f2}#play:disabled{opacity:.6;cursor:default}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:16px}.keys dt{font-weight:650}.keys dd{margin:0;color:#dcebf2}
+.touch,[data-touch] .kbd{display:none!important}[data-touch]:not(.finished) .touch{display:grid!important}
+#hud,.pad{visibility:hidden}.playing #hud{visibility:visible}.playing #menu{display:none}.finished .keys,.paused .lead,.finished .lead{display:none}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 10px #050a18}
+#stats{position:absolute;right:max(18px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));text-align:right}#score{font-size:clamp(32px,4.4vw,52px);font-variant-numeric:tabular-nums}#speed{font:700 clamp(20px,2.4vw,28px)/1.25 SG,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#dcebf2;transition:color .2s}#speed.fast{color:#5ff0d0}#got{color:#ffd479}#stats,#trick,#progress{contain:layout paint style}#trick{padding:6px 0 10px}
+#progress{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));width:min(420px,60vw);height:6px;margin-left:calc(min(420px,60vw)/-2);border-radius:9px;background:#ffffff38;overflow:hidden}#bar{height:100%;background:#5ff0d0;transform:scaleX(0);transform-origin:0 0;will-change:transform}
+#trick{position:absolute;left:0;right:0;top:17%;text-align:center;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .3s}#trick.on{opacity:1;transform:none}#trick b{display:block;font-size:clamp(28px,4.6vw,56px)}#trick span{font-size:22px;font-weight:650;color:#5ff0d0;font-variant-numeric:tabular-nums}
+.pad{position:fixed;z-index:3;width:92px;height:92px;border-radius:50%;border:2px solid #ffffff80;background:#0a1726a6;color:#fff;font:650 17px/1 system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.pad.on{background:#7fcbe4;color:#04121a}
+#jump{right:max(18px,env(safe-area-inset-right));bottom:max(34px,env(safe-area-inset-bottom))}#grab{right:calc(max(18px,env(safe-area-inset-right)) + 104px);bottom:calc(max(34px,env(safe-area-inset-bottom)) + 34px);width:76px;height:76px}[data-touch].playing .pad{visibility:visible}
+@media (max-aspect-ratio:1/1){#menu::before{position:absolute;inset:-70px -40px -60px;background:linear-gradient(#050a1800,#050a18d9 110px)}#menu{top:auto;bottom:max(26px,env(safe-area-inset-bottom));transform:none;left:20px}#trick{top:20%}}
+@media (max-height:480px){#menu{gap:9px}#menu h1{font-size:34px}#menu p,.keys{font-size:15px}.keys{gap:2px 14px}#play{padding:13px 22px}}
+@media (prefers-reduced-motion:reduce){#trick,#gl{transition:none}}

@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://portfolio.bosatek.com/sitemap.xml
