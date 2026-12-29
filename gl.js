@@ -113,7 +113,7 @@ export const ENV = `vec3 env(vec3 d, float r){                 // what shiny thi
 export async function loadBoard(gl, base = '') {
   const [bytes, bmp] = await Promise.all([unzip(base + 'board.mesh'), picture(base + 'board.webp')]), c = columns(bytes), [n, nDeck, nStick, nAll] = c.words(4);
   const wide = [0, 1, 2, 3, 4].map(() => c.wide(n)), index = c.wide(nAll), { vao } = mesh(gl, wide, [0, 1, 2, 3, 4].map(() => c.byte(n)), index), tex = texture(gl, bmp, { srgb: true });
-  const CENT = /*CENT*/[[-1,62.5,0.96],[-6.4,47.2,1.11],[6.4,46.4,1.13],[-5.5,6.6,1.67],[5.6,5.4,1.67],[-5.4,-5.6,1.67],[5.6,-6.4,1.67],[0.8,-63.6,0.89]]/*END*/, PLACE = /*PLACE*/[[[0.7,27.5,1.46],15],[[0.7,-27.5,1.46],-12]]/*END*/;          // sticker centres and binding places, written by mesh.py
+  const CENT = /*CENT*/[[-1,62.5,1.11],[-6.4,47.2,1.09],[6.4,46.4,1.11],[-5.5,6.6,1.66],[5.6,5.4,1.67],[-5.4,-5.6,1.68],[5.6,-6.4,1.67],[0.8,-63.6,0.97]]/*END*/, PLACE = /*PLACE*/[[[0.7,27.5,1.45],15],[[0.7,-27.5,1.47],-12]]/*END*/;          // sticker centres and binding places, written by mesh.py
   const main = program(gl, `layout(location=0) in vec3 p; layout(location=1) in vec2 u; layout(location=2) in vec3 n; layout(location=3) in float ao; layout(location=4) in float mat;
   uniform mat4 VP; uniform vec4 Q, T, B, K[8]; out vec3 N, P; out vec2 U; out float A, F; flat out int M;      // turn, place+scale, binding place+angle, stickers
   vec3 q(vec3 v){ return v + 2.*cross(Q.xyz, cross(Q.xyz, v) + Q.w*v); }
@@ -129,7 +129,7 @@ export async function loadBoard(gl, base = '') {
     vec3 dif = mix(vec3(.13,.17,.23), vec3(.17,.24,.36), n.y*.5+.5)*A + amb*A + vec3(1.,.97,.9)*.78*max(dot(n,k),0.)*mix(A,1.,.35) + vec3(.35,.55,.8)*.38*max(dot(n,e),0.)*A;
     vec3 ks = mix(vec3(f0), a, met), spec = env(reflect(-v, n), r)*(ks + (max(vec3(1.-r), ks) - ks)*fr)*mix(A, 1., .2), c = a*(1.-met)*dif + spec*(met > .5 ? 1.4 : .72);
     c = c*(2.51*c + .03)/(c*(2.43*c + .59) + .14); float al = t.a*F; if (al < .02) discard; o = vec4(pow(clamp(c, 0., 1.), vec3(1./2.2))*al, al); }`);
-  return { stickers: CENT.length, atlas: tex, center: CENT,
+  return { stickers: CENT.length, atlas: tex, center: CENT, parts: { vao, nDeck, nStick, nAll, place: PLACE },      // parts: for the game, which lights the board its own way
     // on: how far each sticker has landed (0..1). flat: draw one see-through colour instead, for shadows
     draw(cam, Q, at, scale, on, { amb = [0, 0, 0], flat = [0, 0, 0, 0], VP = cam.VP } = {}) {
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindVertexArray(vao); gl.useProgram(main.p); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniformMatrix4fv(main.VP, false, VP); gl.uniform3f(main.eye, ...cam.eye); gl.uniform3f(main.amb, ...amb); gl.uniform4f(main.flat_, ...flat); gl.uniform4f(main.Q, ...Q); gl.uniform4f(main.T, ...at, scale);
