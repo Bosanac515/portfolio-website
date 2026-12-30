@@ -1,4 +1,4 @@
-// Shared 3D core for the site and the snowboarding game. Plain WebGL2, no libraries.
+// 3D core for the site. Plain WebGL2, no libraries.
 export const rad = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, smooth = t => t * t * (3 - 2 * t);
 
 // ---------------------------------------------------------------- maths: vectors, turns (quaternions x,y,z,w), 4x4 matrices
