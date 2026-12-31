@@ -9,6 +9,6 @@ No libraries, no trackers. Open `index.html` through any web server and it runs.
 - `gl.js`: the small 3D core the ride is drawn with.
 - `house/`: the house, its room textures, the trees and the mountains. Rooms ending in `-1` are for phones, `-2` are the sharp ones for big screens.
 - `still/`: photos of each stop, shown until the 3D is ready and on devices that can't run it.
-- `live/`: pictures for the gallery. `more/`: the pictures and videos in each project's popup, taken from that project's own repo.
+- `live/`: pictures for "Live right now", 760 by 524 (960 by 576 for the wide ones). After replacing one, raise the `?v=` number on its line in `index.html`. `more/`: the pictures and videos in each project's popup, taken from that project's own repo.
 - `board.mesh`, `board.webp`: the snowboard, bindings and stickers. The picture holds the deck on the left, the base in the middle and the stickers on the right.
 - The security policy is in the first lines of `index.html`. It only allows files from this site, so anything new has to be hosted here.

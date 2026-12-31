@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="A magnifying glass moving over a map until it finds a dot">
+<style>.g{animation:g 6s ease-in-out infinite}@keyframes g{0%,100%{transform:translate(-26px,-22px)}25%{transform:translate(16px,-26px)}50%,80%{transform:none}}.d{transform-box:fill-box;transform-origin:center;animation:d 6s infinite}@keyframes d{0%,42%,100%{transform:scale(.55)}50%,82%{transform:none}}.p{transform-box:fill-box;transform-origin:center;opacity:0;animation:p 6s infinite}@keyframes p{0%,48%{opacity:0;transform:scale(.4)}54%{opacity:.9}70%,100%{opacity:0;transform:scale(1.9)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c5468"/><stop offset="1" stop-color="#071a25"/></linearGradient><clipPath id="c"><rect width="128" height="128" rx="28"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="128" height="128" fill="url(#bg)"/>
+<g fill="none" stroke="#5d9aa8" stroke-width="2.500"><path d="M-6 74c4-40 30-64 72-62s70 26 68 60-30 60-70 58-74-16-70-56z"/><path d="M14 74c2-28 22-46 50-46s50 18 50 44-22 44-50 42-52-12-50-40z"/><path d="M32 74c0-18 14-30 32-30s34 10 34 28-14 28-34 28-32-8-32-26z"/></g>
+<circle class="p" cx="62" cy="68" r="14" fill="none" stroke="#ff8ac6" stroke-width="3"/><circle class="d" cx="62" cy="68" r="8" fill="#ff8ac6"/>
+<g class="g"><circle cx="62" cy="68" r="25" fill="#f3e8cb" fill-opacity=".14" stroke="#f3e8cb" stroke-width="7"/><path stroke="#f3e8cb" stroke-width="11" stroke-linecap="round" d="m83 89 17 17"/></g></g></svg>
